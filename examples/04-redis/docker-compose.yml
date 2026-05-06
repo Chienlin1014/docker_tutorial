@@ -1,0 +1,38 @@
+# Redis Docker Compose 範例
+# 包含 AOF 持久化和管理介面
+
+services:
+  redis:
+    image: redis:7-alpine
+    container_name: redis-example
+    command: >
+      redis-server
+        --requirepass secret123
+        --appendonly yes
+        --appendfsync everysec
+        --maxmemory 128mb
+        --maxmemory-policy allkeys-lru
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "-a", "secret123", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  redis-insight:
+    image: redis/redisinsight:latest
+    container_name: redis-insight-example
+    ports:
+      - "5540:5540"
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+    driver: local

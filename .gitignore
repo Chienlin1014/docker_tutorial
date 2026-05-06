@@ -1,0 +1,40 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+target/
+build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+!.vscode/settings.json
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker volumes (local persistence data)
+data/
+postgres-data/
+mongodb-data/
+redis-data/
+
+# Environment files
+.env
+*.env.local
+
+# Logs
+*.log
+logs/
+
+# Gradle
+.gradle/
+gradle/
+
+# Maven wrapper
+!.mvn/wrapper/maven-wrapper.jar

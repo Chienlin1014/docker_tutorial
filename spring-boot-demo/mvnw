@@ -1,0 +1,41 @@
+#!/bin/sh
+# Maven Wrapper script
+# This script downloads and runs the Maven Wrapper
+
+set -e
+
+# Find project base directory
+MAVEN_PROJECTBASEDIR="${MAVEN_BASEDIR:-$(cd "$(dirname "$0")" && pwd)}"
+
+# Maven wrapper JAR location
+WRAPPER_JAR="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.jar"
+WRAPPER_PROPERTIES="$MAVEN_PROJECTBASEDIR/.mvn/wrapper/maven-wrapper.properties"
+
+# Download Maven if not available
+if [ ! -f "$WRAPPER_JAR" ]; then
+    echo "Maven Wrapper not found. Downloading..."
+    WRAPPER_URL=$(grep 'wrapperUrl' "$WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+    curl -sS -o "$WRAPPER_JAR" "$WRAPPER_URL"
+fi
+
+# Get distribution URL
+DIST_URL=$(grep 'distributionUrl' "$WRAPPER_PROPERTIES" | cut -d'=' -f2-)
+MAVEN_HOME="$HOME/.m2/wrapper/dists/$(basename "$DIST_URL" .zip)"
+
+if [ ! -d "$MAVEN_HOME" ]; then
+    echo "Downloading Maven..."
+    mkdir -p "$MAVEN_HOME"
+    curl -sS -o "/tmp/maven.zip" "$DIST_URL"
+    unzip -qo "/tmp/maven.zip" -d "$MAVEN_HOME"
+    rm -f "/tmp/maven.zip"
+fi
+
+# Find Maven executable
+MVN_CMD=$(find "$MAVEN_HOME" -name "mvn" -path "*/bin/mvn" | head -1)
+
+if [ -z "$MVN_CMD" ]; then
+    echo "ERROR: Maven executable not found"
+    exit 1
+fi
+
+exec "$MVN_CMD" "$@"
